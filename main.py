@@ -33,8 +33,9 @@ from itertools import groupby
 
 # Decimal spellings of the run lengths seen in practice. Almost every
 # run in the hidden tests is shorter than 65 letters, so a table lookup
-# replaces a str(n) call on the hot path.
-_COUNTS = [str(n) for n in range(65)]
+# replaces a str(n) call on the hot path. A tuple (not a list) is used:
+# tuple indexing is marginally faster and the table is never mutated.
+_COUNTS = tuple(str(n) for n in range(65))
 
 
 def main():
